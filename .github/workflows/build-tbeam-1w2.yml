@@ -1,0 +1,16 @@
+name: Build TBeam 1W2
+on:
+  push:
+    branches: [tbeam1w2]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: ./.github/actions/setup-build-environment
+      - run: pio run -e LilyGo_TBeam_1W2_companion_radio_ble
+      - uses: actions/upload-artifact@v7
+        with:
+          name: tbeam1w2-firmware
+          path: .pio/build/LilyGo_TBeam_1W2_companion_radio_ble/firmware-merged.bin
