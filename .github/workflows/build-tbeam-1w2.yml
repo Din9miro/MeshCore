@@ -10,7 +10,10 @@ jobs:
       - uses: actions/checkout@v6
       - uses: ./.github/actions/setup-build-environment
       - run: pio run -e LilyGo_TBeam_1W2_companion_radio_ble
+      - run: pio run -t mergebin -e LilyGo_TBeam_1W2_companion_radio_ble
       - uses: actions/upload-artifact@v7
         with:
           name: tbeam1w2-firmware
-          path: .pio/build/LilyGo_TBeam_1W2_companion_radio_ble/firmware-merged.bin
+          path: |
+            .pio/build/LilyGo_TBeam_1W2_companion_radio_ble/firmware.bin
+            .pio/build/LilyGo_TBeam_1W2_companion_radio_ble/firmware-merged.bin
